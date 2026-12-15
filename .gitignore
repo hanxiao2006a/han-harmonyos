@@ -1,0 +1,16 @@
+# DevEco Studio / HarmonyOS
+.hvigor/
+**/build/
+oh_modules/
+.idea/
+*.hap
+*.app
+*.har
+# 签名材料不要入库
+*.p12
+*.cer
+*.p7b
+signing.properties
+# 系统文件
+.DS_Store
+Thumbs.db
