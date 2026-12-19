@@ -1,0 +1,14 @@
+# 鸿蒙工程构建产物与签名材料，绝不提交进仓库
+/node_modules
+/oh_modules
+/.hvigor
+/.idea
+/build
+/entry/build
+*.hap
+*.app
+*.p12
+*.cer
+*.p7b
+*.csr
+local.properties

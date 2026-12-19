@@ -1,0 +1,73 @@
+晓寒词典 鸿蒙版（HarmonyOS NEXT）说明
+====================================
+
+这是什么
+--------
+晓寒词典的鸿蒙原生应用工程（ArkTS/ArkUI，Stage 模型，API 12）。
+结构和 Windows 版一样：原生壳 + 内嵌网页版。网页版已打包在工程里
+（entry/src/main/resources/rawfile/index.html.gz，网页 v51），
+首次打开时自动解压到应用沙箱，之后离线可用；发音需要联网。
+学习记录保存在手机本机（应用沙箱数据目录）。
+
+工程信息
+--------
+- 包名（bundleName）：com.han.xiaohancidian
+- 版本：1.0.0（versionCode 1000000）
+- 内嵌网页：v51，44,368,629 字节，SHA256 fafa70b6596f70642fa3fa90a914cd43b24c0a38efea3a0c1fdfa74885e37784
+- 适用：HarmonyOS NEXT 手机/平板（API 12 及以上）
+
+已打包好的 HAP
+--------------
+文件库里有现成的安装包：
+- 晓寒词典-鸿蒙版.hap（25,464,312 字节，SHA256 fb99bcc4fa753083e81931fdfa4adf35451d66027a912cc9f679ea343e99afdd）
+  已用 OpenHarmony 调试证书签名并通过验签，可装在 OpenHarmony 设备/模拟器上。
+- 晓寒词典-鸿蒙版-未签名.hap（25,436,652 字节）：未签名原包。
+
+注意：华为零售鸿蒙 NEXT 手机只认华为账号签发的调试证书，
+上面的自签名包在零售手机上装不了，必须走下面 DevEco 自动签名的路线
+（工程已备好，deviceTypes 为 phone/tablet，DevEco 打开即可）。
+
+在真机上运行（需要一台电脑）
+------------------------------
+鸿蒙 NEXT 真机安装应用必须有华为签名的调试证书，这一步要用你自己的
+华为开发者账号，别人无法代劳。步骤如下（免费，约 15 分钟）：
+
+1. 电脑装 DevEco Studio（华为官网免费下载，Windows/Mac 都有）：
+   https://developer.huawei.com/consumer/cn/deveco-studio/
+2. 解压本工程 zip，用 DevEco Studio 打开工程根目录
+   （选 xiaohan-cidian-harmonyos 文件夹）。
+3. 注册/登录华为开发者账号（个人开发者即可，免费）：
+   https://developer.huawei.com/consumer/cn/
+4. 手机打开开发者模式：设置 → 关于手机 → 连点版本号 7 次；
+   再到 设置 → 系统 → 开发者选项，打开 USB 调试。
+   手机用数据线连电脑，手机上允许调试授权。
+5. DevEco 里点 File → Project Structure → Signing Configs →
+   勾选 Automatically generate signature，登录华为账号，
+   它会自动生成调试证书并绑定你的手机（按设备 UDID）。
+6. 点运行按钮（绿色三角），选你的手机，等装完自动打开。
+   首次打开会显示「正在解压词典数据…」，几秒后进入词典。
+
+只想先在电脑上看看（模拟器）
+------------------------------
+DevEco 里 Tools → Device Manager 创建一个手机模拟器，
+运行目标选模拟器即可，不需要签名。
+
+没有电脑时
+----------
+手机浏览器打开 HTML 版（fen-ji-bei-dan-ci.html）效果一样，
+只是没有桌面图标和原生壳。HTML 版在文件库里。
+
+换新版网页时
+------------
+把新版 HTML 压缩成 index.html.gz 替换
+entry/src/main/resources/rawfile/index.html.gz，
+再把 entry/src/main/ets/pages/Index.ets 里的
+APP_VERSION 改成新版本号，重新打包即可（旧缓存会自动刷新）。
+
+常见问题
+--------
+- 装不上/提示签名问题：确认第 5 步自动签名成功，且手机已连上电脑
+  并授权调试；换手机要重新走一遍第 5 步绑定新设备。
+- 打开白屏：确认手机能上网（发音和部分资源走网络）；
+  首次解压没完成时关掉重开即可。
+- 学习记录：存在应用沙箱里，卸载应用会清掉；升级覆盖安装不丢。
