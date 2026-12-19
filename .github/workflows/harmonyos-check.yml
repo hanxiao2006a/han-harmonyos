@@ -1,0 +1,71 @@
+name: HarmonyOS Check
+
+# 鸿蒙大仓库 han-harmonyos 的检查流水线。
+# 重要说明：GitHub 的云端机器没有预装华为 DevEco Studio / HarmonyOS SDK，
+# 所以鸿蒙应用暂时不能像苹果、安卓那样在 GitHub 云端直接打包。
+# 本流水线做的是云端能做的事：检查 apps/ 下每个应用的工程结构是否齐全，
+# 结构不对时明确指出缺什么，避免把坏工程带到本地才发现。
+# 真正打包的路线见 docs/harmonyos-build-routes.md（本地 DevEco 打包 / 自托管机器）。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - ".github/workflows/harmonyos-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/**"
+  workflow_dispatch:
+
+concurrency:
+  group: harmonyos-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 检查鸿蒙工程结构
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 逐个检查 apps/ 下的应用
+        run: |
+          shopt -s nullglob
+          apps=(apps/*/)
+          if [ ${#apps[@]} -eq 0 ]; then
+            echo "apps/ 下还没有应用，跳过检查。"
+            exit 0
+          fi
+          fail=0
+          for app in "${apps[@]}"; do
+            echo "===== 检查 $app ====="
+            # 鸿蒙工程（DevEco Studio 创建）的关键文件
+            for f in build-profile.json5 hvigorfile.ts oh-package.json5; do
+              if [ -f "$app$f" ]; then
+                echo "  OK  $f"
+              else
+                echo "  缺失 $f"
+                fail=1
+              fi
+            done
+            if [ -d "$app/entry/src/main/ets" ]; then
+              echo "  OK  entry/src/main/ets（ArkTS 源码目录）"
+            else
+              echo "  缺失 entry/src/main/ets（ArkTS 源码目录）"
+              fail=1
+            fi
+            if [ -f "$app/entry/src/main/module.json5" ]; then
+              echo "  OK  entry/src/main/module.json5"
+            else
+              echo "  缺失 entry/src/main/module.json5"
+              fail=1
+            fi
+          done
+          if [ "$fail" -ne 0 ]; then
+            echo "有应用工程结构不完整，请补齐上面标为缺失的文件。"
+            exit 1
+          fi
+          echo "全部应用工程结构完整。打包请按 docs/harmonyos-build-routes.md 操作。"
