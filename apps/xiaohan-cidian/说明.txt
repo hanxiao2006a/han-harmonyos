@@ -5,23 +5,23 @@
 --------
 晓寒词典的鸿蒙原生应用工程（ArkTS/ArkUI，Stage 模型，API 12）。
 结构和 Windows 版一样：原生壳 + 内嵌网页版。网页版已打包在工程里
-（entry/src/main/resources/rawfile/index.html.gz，网页 v51），
+（entry/src/main/resources/rawfile/index.html.gz，网页 v53），
 首次打开时自动解压到应用沙箱，之后离线可用；发音需要联网。
 学习记录保存在手机本机（应用沙箱数据目录）。
 
 工程信息
 --------
 - 包名（bundleName）：com.han.xiaohancidian
-- 版本：1.0.0（versionCode 1000000）
-- 内嵌网页：v51，44,368,629 字节，SHA256 fafa70b6596f70642fa3fa90a914cd43b24c0a38efea3a0c1fdfa74885e37784
+- 版本：1.1.0（versionCode 1100000）
+- 内嵌网页：v53，28,959,716 字节，SHA256 991cf361ce9ae9a3044047df3dbc165ac2753a7801020ffd3f8796983a5ca959（gzip 12,372,828 字节）
 - 适用：HarmonyOS NEXT 手机/平板（API 12 及以上）
 
 已打包好的 HAP
 --------------
 文件库里有现成的安装包：
-- 晓寒词典-鸿蒙版.hap（25,464,312 字节，SHA256 fb99bcc4fa753083e81931fdfa4adf35451d66027a912cc9f679ea343e99afdd）
+- 晓寒词典-鸿蒙版-v1.1.hap（14,638,579 字节，SHA256 3bd72fb58a016008d9e5dbe8b816cc001c10cdc37883ecd6b59feb6f8f358d8e）
   已用 OpenHarmony 调试证书签名并通过验签，可装在 OpenHarmony 设备/模拟器上。
-- 晓寒词典-鸿蒙版-未签名.hap（25,436,652 字节）：未签名原包。
+- 未签名原包 14,611,739 字节（SHA256 bd0ce0354cacbef7b6aface532d70fe7b7d971c4d148e88da2bdd28cf0a47184），在工程 signing 目录。
 
 注意：华为零售鸿蒙 NEXT 手机只认华为账号签发的调试证书，
 上面的自签名包在零售手机上装不了，必须走下面 DevEco 自动签名的路线
