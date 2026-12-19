@@ -7,7 +7,7 @@ import zlib from '@ohos.zlib';
 const TAG = 'XiaohanCidian';
 const DOMAIN = 0x0000;
 // 内嵌网页版本标记：换新版 HTML 时改这里，旧解压缓存会被刷新
-const APP_VERSION = 'v51-20261219';
+const APP_VERSION = 'v53-20261219';
 
 @Entry
 @Component
